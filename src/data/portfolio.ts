@@ -109,7 +109,7 @@ export const clients = [
         aspect: 'landscape',
       },
       {
-        bunnyVideoId: '40998bfb-660e-4523-adad-58aa3e3505b3',
+        bunnyVideoId: '29e43f4d-41ff-477a-9d91-4849969b802c',
         format: 'video',
         aspect: 'square',
       },
