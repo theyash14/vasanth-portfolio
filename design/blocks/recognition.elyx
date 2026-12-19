@@ -1,0 +1,89 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "src/assets/images/be.png" as be
+
+@variants(recognitionMobile)
+export recognition = frame {
+  meta: {code: "src/components/portfolio/Recognition.astro"},
+  width: 1440px,
+  min-height: 620px,
+  layout: {
+    grid: {columns: [1.3fr, 0.8fr], column-gap: 115px, align-items: .center}
+  },
+  fill: colors.colors.background,
+  padding: [104px, lengths.spacing.gutter],
+  children: [awardImage, awardCopy],
+
+  awardImage = frame {
+    width: 100%,
+    height: 417px,
+    fill: {image: {ref: be}},
+    corner-radius: lengths.radii.award,
+    overflow: .clip
+  }
+
+  awardCopy = frame {
+    width: 100%,
+    max-width: 464px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [awardTitle, awardMeta, awardDescription],
+
+    awardTitle = text {
+      fill: colors.colors.foreground,
+      contents: "Best Editor\nAward",
+      font-size: typography.font-sizes.section-title,
+      font-family: typography.fonts.base,
+      line-height: 0.96,
+      letter-spacing: -6%
+    }
+
+    awardMeta = frame {
+      layout: {stack: {}},
+      padding-top: 12px,
+      children: awardMetaText,
+
+      awardMetaText = text {
+        fill: colors.colors.muted-foreground,
+        contents: "Vimi Magic — 2025",
+        font-size: typography.font-sizes.label,
+        font-family: typography.fonts.base
+      }
+    }
+
+    awardDescription = text {
+      width: 100%,
+      fill: colors.colors.muted-foreground,
+      contents: "A proud moment in the journey. A reminder to keep creating work that connects, challenges, and stays with people.",
+      font-size: typography.font-sizes.intro,
+      font-family: typography.fonts.base,
+      line-height: 1.65
+    }
+  }
+}
+
+// The award under 700px wide: one column.
+@context(media="mobile")
+export recognitionMobile = frame : recognition {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  min-height: 0px,
+  layout: {stack: {direction: .column, item-gap: 48px}},
+  padding-top: 88px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 88px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  awardImage {
+    height: 201px
+  }
+
+  awardCopy {
+    awardTitle {
+      font-size: typography.font-sizes-mobile.section-title
+    }
+  }
+}

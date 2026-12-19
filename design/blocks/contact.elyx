@@ -1,0 +1,192 @@
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "design/components/button.elyx" as button
+import "src/icons/linkedin.svg" as linkedin
+
+@variants(contactMobile)
+export contact = frame {
+  meta: {code: "src/components/portfolio/Contact.astro"},
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: colors.colors.contact-background,
+  padding: [0px, lengths.spacing.gutter],
+  children: [contactLayout, footer],
+
+  contactLayout = frame {
+    width: 100%,
+    layout: {
+      grid: {columns: [1.4fr, 1fr], column-gap: 100px, align-items: .center}
+    },
+    border: {color: colors.colors.contact-border, sides: .bottom},
+    padding: [115px, 0px],
+    children: [contactTitle, contactActionsCell],
+
+    contactTitle = text {
+      fill: colors.colors.contact-foreground,
+      subrange: {range: [22, 33], fill: colors.colors.contact-highlight},
+      contents: "Your next\ngreat edit.\nLet’s talk.",
+      font-size: typography.font-sizes.contact-title,
+      font-family: typography.fonts.base,
+      line-height: 0.98,
+      letter-spacing: -6.5%
+    }
+
+    contactActionsCell = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .end}},
+      children: contactActions,
+
+      contactActions = frame {
+        width: 448px,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [
+          contactDescription,
+          bookingButton,
+          directContact,
+          socialLinks
+        ],
+
+        contactDescription = text {
+          width: 100%,
+          fill: colors.colors.contact-foreground,
+          contents: "Have a project in mind?\nLet’s shape it together.",
+          font-size: typography.font-sizes.lede,
+          font-family: typography.fonts.base,
+          line-height: 1.55
+        }
+
+        bookingButton = frame : button.button {
+          width: 100%,
+          min-height: 60px,
+          padding-top: 16px,
+          padding-left: 19px,
+          padding-bottom: 16px,
+          padding-right: 19px,
+          fill[0].color: colors.colors.contact-foreground,
+          layout.stack.justify-content: .space-between,
+
+          buttonArrow {
+            font-size: 20,
+            fill[0].color: colors.colors.contact-background
+          }
+
+          buttonLabel {
+            fill[0].color: colors.colors.contact-background,
+            contents: "Book a call"
+          }
+        }
+
+        directContact = frame {
+          min-height: 44px,
+          layout: {stack: {align-items: .center, item-gap: 6px}},
+          children: [emailPrompt, emailLink],
+
+          emailPrompt = text {
+            fill: colors.colors.contact-muted,
+            contents: "Prefer email?",
+            font-size: typography.font-sizes.small,
+            font-family: typography.fonts.base
+          }
+
+          emailLink = text {
+            fill: colors.colors.contact-foreground,
+            contents: "Send me a brief ↗",
+            font-size: typography.font-sizes.small,
+            font-family: typography.fonts.base,
+            underline: .single
+          }
+        }
+
+        socialLinks = frame {
+          min-height: 44px,
+          layout: {stack: {align-items: .center, item-gap: 24px}},
+          children: [linkedinLink, instagramLink],
+
+          linkedinLink = frame {
+            layout: {stack: {align-items: .center, item-gap: 8px}},
+            children: [linkedinGlyph, linkedinLabel],
+
+            linkedinGlyph = asset {
+              width: 18px,
+              height: 18px,
+              fill: colors.colors.contact-muted,
+              contents: linkedin,
+              sizing: .fit
+            }
+
+            linkedinLabel = text {
+              fill: colors.colors.contact-muted,
+              contents: "LinkedIn ↗",
+              font-size: 13.6,
+              font-family: typography.fonts.base
+            }
+          }
+
+          instagramLink = text {
+            fill: colors.colors.contact-muted,
+            contents: "Instagram ↗",
+            font-size: 13.6,
+            font-family: typography.fonts.base
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame {
+    width: 100%,
+    height: 88px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [copyright, backToTop],
+
+    copyright = text {
+      fill: colors.colors.contact-muted,
+      contents: "© 2026 Vasanth",
+      font-size: 13.6,
+      font-family: typography.fonts.base
+    }
+
+    backToTop = text {
+      fill: colors.colors.contact-muted,
+      contents: "Back to top ↑",
+      font-size: 13.6,
+      font-family: typography.fonts.base
+    }
+  }
+}
+
+// Contact under 760px wide: one column.
+@context(media="mobile")
+export contactMobile = frame : contact {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  padding-top: 0px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 0px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  contactLayout {
+    contactActionsCell {
+      contactActions {
+        width: 100%,
+
+        contactDescription {
+          font-size: typography.font-sizes-mobile.lede
+        }
+      }
+    }
+
+    layout: {stack: {direction: .column, item-gap: 48px}},
+
+    contactTitle {
+      font-size: typography.font-sizes-mobile.contact-title
+    }
+
+    padding-top: 72px,
+    padding-left: 0px,
+    padding-bottom: 72px,
+    padding-right: 0px
+  }
+}

@@ -1,0 +1,61 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typeTokens
+import "design/tokens/colors.elyx" as colorTokens
+import "design/tokens/lengths.elyx" as lengthTokens
+
+@variants(compactButton, buttonHover)
+export button = frame {
+  meta: {code: "src/components/portfolio/PortfolioButton.astro"},
+  left: 0px,
+  top: 0px,
+  min-height: 52px,
+  layout: {stack: {align-items: .center, item-gap: 36px}},
+  fill: colorTokens.colors.primary,
+  corner-radius: lengthTokens.radii.button,
+  padding: [14px, 22px],
+  children: [buttonLabel, buttonArrow],
+
+  buttonLabel = text {
+    fill: colorTokens.colors.primary-foreground,
+    contents: "Watch my reel",
+    font-size: typeTokens.font-sizes.body,
+    font-family: typeTokens.fonts.base,
+    font-style: "Medium"
+  }
+
+  buttonArrow = text {
+    fill: colorTokens.colors.primary-foreground,
+    contents: "↗",
+    font-size: typeTokens.font-sizes.body,
+    font-family: typeTokens.fonts.base
+  }
+}
+
+// The header's smaller button (`compact` prop).
+export compactButton = frame : button {
+  left: 0px,
+  top: 100px,
+  min-height: 44px,
+  padding-top: 10px,
+  padding-left: 18px,
+  padding-bottom: 10px,
+  padding-right: 18px,
+  layout.stack.item-gap: 24px,
+
+  buttonLabel {
+    contents: "Contact",
+    font-size: typeTokens.font-sizes.small
+  }
+
+  buttonArrow {
+    font-size: typeTokens.font-sizes.small
+  }
+}
+
+// Hover: a darker wine (the site also lifts the button 2px).
+export buttonHover = frame : button {
+  left: 220px,
+  top: 0px,
+  fill[0].color: colorTokens.colors.primary-hover
+}

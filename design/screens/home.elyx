@@ -1,0 +1,96 @@
+import "design/blocks/work.elyx" as work
+import "design/tokens/colors.elyx" as colorTokens
+import "design/blocks/site-header.elyx" as site-header
+import "design/blocks/hero.elyx" as hero
+import "design/blocks/showreel.elyx" as showreel
+import "design/blocks/client-marquee.elyx" as client-marquee
+import "design/blocks/toolkit.elyx" as toolkit
+import "design/blocks/recognition.elyx" as recognition
+import "design/blocks/contact.elyx" as contact
+
+// Home page at desktop width (1440px), as src/pages/index.astro.
+home = frame {
+  meta: {code: "src/pages/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: colorTokens.colors.background,
+  children: [
+    siteHeader,
+    hero,
+    showreel,
+    clientMarquee,
+    work,
+    toolkit,
+    recognition,
+    contact
+  ],
+
+  siteHeader = frame : site-header.siteHeader {}
+
+  hero = frame : ::hero.hero {}
+
+  showreel = frame : ::showreel.showreel {}
+
+  clientMarquee = frame : client-marquee.clientMarquee {}
+
+  work = frame : ::work.work {}
+
+  toolkit = frame : ::toolkit.toolkit {}
+
+  recognition = frame : ::recognition.recognition {}
+
+  contact = frame : ::contact.contact {}
+}
+
+// Home page at mobile width (390px). Its media=mobile context switches each
+// block to its mobile variant.
+@with-context(media="mobile")
+homeMobile = frame {
+  meta: {code: "src/pages/index.astro"},
+  left: 1740px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  fill: colorTokens.colors.background,
+  children: [
+    mSiteHeader,
+    mHero,
+    mShowreel,
+    mClientMarquee,
+    mWork,
+    mToolkit,
+    mRecognition,
+    mContact
+  ],
+
+  mSiteHeader = frame : site-header.siteHeaderMobile {}
+
+  mHero = frame : hero.heroMobile {}
+
+  mShowreel = frame : showreel.showreelMobile {}
+
+  mClientMarquee = frame : client-marquee.clientMarqueeMobile {}
+
+  mWork = frame : work.workMobile {}
+
+  mToolkit = frame : toolkit.toolkitMobile {}
+
+  mRecognition = frame : recognition.recognitionMobile {}
+
+  mContact = frame : contact.contactMobile {}
+}
+
+workMarinaMallState = frame : work.workMarinaMall {
+  doc: "Client work with the Marina Mall tab selected: reels only.",
+  left: 0px,
+  top: 4700px
+}
+
+@with-context(media="mobile")
+workMarinaMallStateMobile = frame : work.workMarinaMallMobile {
+  doc: "Client work with the Marina Mall tab selected, at mobile width.",
+  left: 1740px,
+  top: 4700px
+}

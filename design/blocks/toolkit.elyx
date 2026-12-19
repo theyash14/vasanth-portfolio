@@ -1,0 +1,125 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+
+@variants(toolkitMobile)
+export toolkit = frame {
+  meta: {code: "src/components/portfolio/Toolkit.astro"},
+  width: 1440px,
+  height: 112px,
+  layout: {
+    grid: {
+      columns: [0.55fr, 2fr],
+      rows: 1fr,
+      column-gap: 48px,
+      align-items: .center
+    }
+  },
+  fill: colors.colors.background,
+  border: {color: colors.colors.border, sides: [.top, .bottom]},
+  padding: [0px, lengths.spacing.gutter],
+  children: [toolkitLabel, toolkitList],
+
+  toolkitLabel = text {
+    fill: colors.colors.muted-foreground,
+    contents: "Toolkit",
+    font-size: typography.font-sizes.label,
+    font-family: typography.fonts.base,
+    font-style: "Medium"
+  }
+
+  // The site shows each tool's colour logo (thesvg-color icons); these are
+  // its names until the logos are added as assets.
+  toolkitList = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 86px}},
+    overflow: .clip,
+    children: [
+      toolDavinci,
+      toolPremiere,
+      toolAfterEffects,
+      toolPhotoshop,
+      toolBlender
+    ],
+
+    toolDavinci = text {
+      fill: colors.colors.foreground,
+      contents: "DaVinci Resolve",
+      font-size: typography.font-sizes.tool,
+      font-family: typography.fonts.base,
+      font-style: "Medium"
+    }
+
+    toolPremiere = text {
+      fill: colors.colors.foreground,
+      contents: "Premiere Pro",
+      font-size: typography.font-sizes.tool,
+      font-family: typography.fonts.base,
+      font-style: "Medium"
+    }
+
+    toolAfterEffects = text {
+      fill: colors.colors.foreground,
+      contents: "After Effects",
+      font-size: typography.font-sizes.tool,
+      font-family: typography.fonts.base,
+      font-style: "Medium"
+    }
+
+    toolPhotoshop = text {
+      fill: colors.colors.foreground,
+      contents: "Photoshop",
+      font-size: typography.font-sizes.tool,
+      font-family: typography.fonts.base,
+      font-style: "Medium"
+    }
+
+    toolBlender = text {
+      fill: colors.colors.foreground,
+      contents: "Blender 3D",
+      font-size: typography.font-sizes.tool,
+      font-family: typography.fonts.base,
+      font-style: "Medium"
+    }
+  }
+}
+
+// The toolkit row under 900px wide: the label above the tools.
+@context(media="mobile")
+export toolkitMobile = frame : toolkit {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  padding-top: 32px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 32px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  toolkitList {
+    layout.stack.item-gap: 40px,
+
+    toolDavinci {
+      font-size: typography.font-sizes-mobile.tool
+    }
+
+    toolPremiere {
+      font-size: typography.font-sizes-mobile.tool
+    }
+
+    toolAfterEffects {
+      font-size: typography.font-sizes-mobile.tool
+    }
+
+    toolPhotoshop {
+      font-size: typography.font-sizes-mobile.tool
+    }
+
+    toolBlender {
+      font-size: typography.font-sizes-mobile.tool
+    }
+  }
+}

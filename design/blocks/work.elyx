@@ -1,0 +1,393 @@
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "design/components/video-player.elyx" as video-player
+import "design/components/client-tab.elyx" as client-tab
+
+@variants(workMobile, workMarinaMall)
+export work = frame {
+  meta: {code: "src/components/portfolio/WorkShowcase.astro"},
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: colors.colors.background,
+  border: {color: colors.colors.border, sides: .top},
+  padding: [104px, lengths.spacing.gutter, 128px],
+  children: [workTitle, clientTabs, clientPanel],
+
+  workTitle = text {
+    fill: colors.colors.foreground,
+    contents: "Client work",
+    font-size: typography.font-sizes.section-title,
+    font-family: typography.fonts.base,
+    line-height: 0.96,
+    letter-spacing: -6%
+  }
+
+  clientTabs = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 8px, wrap: .true, line-gap: 8px}},
+    padding-top: 44px,
+    children: [
+      tabBharathBenz,
+      tabMrf,
+      tabMarinaMall,
+      tabSims,
+      tabFanly,
+      tabRestaurant,
+      tabCelebrities,
+      tabPersonalBranding,
+      tabAiWorks,
+      tabMoreWork
+    ],
+
+    tabBharathBenz = frame : client-tab.activeClientTab {
+      tabLabel {
+        contents: "Bharath Benz"
+      }
+    }
+
+    tabMrf = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "MRF"
+      }
+    }
+
+    tabMarinaMall = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "Marina Mall"
+      }
+    }
+
+    tabSims = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "SIMS"
+      }
+    }
+
+    tabFanly = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "Fanly"
+      }
+    }
+
+    tabRestaurant = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "Restaurant"
+      }
+    }
+
+    tabCelebrities = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "Celebrities"
+      }
+    }
+
+    tabPersonalBranding = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "Personal branding"
+      }
+    }
+
+    tabAiWorks = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "AI works"
+      }
+    }
+
+    tabMoreWork = frame : client-tab.clientTab {
+      tabLabel {
+        contents: "More work"
+      }
+    }
+  }
+
+  clientPanel = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 56px}},
+    padding-top: 72px,
+    children: [clientIntro, videoGroup],
+
+    clientIntro = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 13px}},
+      children: [clientName, clientSummary],
+
+      clientName = text {
+        fill: colors.colors.foreground,
+        contents: "Bharath Benz",
+        font-size: typography.font-sizes.client-name,
+        font-family: typography.fonts.base,
+        font-style: "Medium",
+        letter-spacing: -3.5%
+      }
+
+      clientSummary = text {
+        width: 100%,
+        fill: colors.colors.muted-foreground,
+        contents: "Kilometer Millionaire is a 10-episode series for BharatBenz (Daimler Truck), celebrating drivers and their remarkable milestones. I served as the Editor for the complete series, handling storytelling, pacing, sound design, transitions, and colour grading.",
+        font-size: typography.font-sizes.body,
+        font-family: typography.fonts.base,
+        line-height: 1.65
+      }
+    }
+
+    videoGroup = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      border: {color: colors.colors.border, sides: .top},
+      padding-top: 20px,
+      children: [videoGroupHeading, videoGrid],
+
+      videoGroupHeading = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between, align-items: .end}},
+        children: [videoGroupTitle, videoCount],
+
+        videoGroupTitle = text {
+          fill: colors.colors.foreground,
+          contents: "Videos",
+          font-size: typography.font-sizes.group-title,
+          font-family: typography.fonts.base,
+          font-style: "Medium",
+          letter-spacing: -3.5%
+        }
+
+        videoCount = text {
+          fill: colors.colors.muted-foreground,
+          contents: "2 videos",
+          font-size: typography.font-sizes.small,
+          font-family: typography.fonts.base
+        }
+      }
+
+      videoGrid = frame {
+        width: 100%,
+        layout: {grid: {columns: [1fr, 1fr], column-gap: 24px, row-gap: 24px}},
+        children: [bharathBenzVideo1, bharathBenzVideo2],
+
+        bharathBenzVideo1 = frame : video-player.videoPlayer {
+          width: 100%,
+          height: 362px
+        }
+
+        bharathBenzVideo2 = frame : video-player.videoPlayer {
+          width: 100%,
+          height: 362px
+        }
+      }
+    }
+  }
+}
+
+// Client work under 700px wide: the tabs scroll sideways in one row, and the
+// videos stack in one column.
+@context(media="mobile")
+export workMobile = frame : work {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  padding-top: 72px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 88px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  clientPanel {
+    videoGroup {
+      videoGrid {
+        bharathBenzVideo1 {
+          height: 201px
+        }
+
+        bharathBenzVideo2 {
+          height: 201px
+        }
+
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 16px,
+        layout.grid.flow: .row,
+        layout.grid.column-gap: 0
+      }
+
+      videoGroupHeading {
+        videoGroupTitle {
+          font-size: typography.font-sizes-mobile.group-title
+        }
+      }
+    }
+
+    layout.stack.item-gap: 32px,
+
+    clientIntro {
+      clientName {
+        font-size: typography.font-sizes-mobile.client-name
+      }
+    }
+
+    padding-top: 40px
+  }
+
+  workTitle {
+    font-size: typography.font-sizes-mobile.section-title
+  }
+
+  clientTabs {
+    overflow: .clip,
+    layout.stack.wrap: .false
+  }
+}
+
+// Client work with the Marina Mall tab selected: a client with reels only, in
+// a three-column grid of 9:16 players.
+@variants(workMarinaMallMobile)
+export workMarinaMall = frame : work {
+  left: 0px,
+  top: 2000px,
+
+  clientPanel {
+    videoGroup {
+      videoGrid {
+        overrides: [
+          insert(reel1, after = .nil),
+          insert(reel2, after = reel1),
+          insert(reel3, after = reel2),
+          insert(reel4, after = reel3),
+          insert(reel5, after = reel4),
+          insert(reel6, after = reel5),
+          remove(work.clientPanel.videoGroup.videoGrid.bharathBenzVideo1),
+          remove(work.clientPanel.videoGroup.videoGrid.bharathBenzVideo2)
+        ],
+        layout.grid.columns: [1fr, 1fr, 1fr]
+      }
+
+      videoGroupHeading {
+        videoCount {
+          contents: "6 reels"
+        }
+
+        videoGroupTitle {
+          contents: "Reels"
+        }
+      }
+    }
+
+    clientIntro {
+      clientSummary {
+        contents: "Marina Mall is a lifestyle and entertainment project where I worked closely with the client, translating their ideas and requirements into engaging visual content while ensuring each deliverable aligned with the brand’s identity and communication goals."
+      }
+
+      clientName {
+        contents: "Marina Mall"
+      }
+    }
+  }
+
+  clientTabs {
+    @with-variant(client-tab.activeClientTab)
+    tabMarinaMall {}
+
+    @with-variant(client-tab.clientTab)
+    tabBharathBenz {}
+  }
+
+  reel1 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+
+  reel2 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+
+  reel3 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+
+  reel4 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+
+  reel5 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+
+  reel6 = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 749px
+  }
+}
+
+// The Marina Mall panel under 700px wide: reels in two columns.
+@context(media="mobile")
+export workMarinaMallMobile = frame : workMarinaMall {
+  left: 1540px,
+  top: 2000px,
+  width: 390px,
+  padding-top: 72px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 88px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  clientPanel {
+    videoGroup {
+      videoGrid {
+        reel1 {
+          height: 304px
+        }
+
+        reel2 {
+          height: 304px
+        }
+
+        reel3 {
+          height: 304px
+        }
+
+        reel4 {
+          height: 304px
+        }
+
+        reel5 {
+          height: 304px
+        }
+
+        reel6 {
+          height: 304px
+        }
+
+        layout.grid.columns: [1fr, 1fr],
+        layout.grid.column-gap: 16px,
+        layout.grid.row-gap: 16px,
+        layout.grid.flow: .row
+      }
+
+      videoGroupHeading {
+        videoGroupTitle {
+          font-size: typography.font-sizes-mobile.group-title
+        }
+      }
+    }
+
+    layout.stack.item-gap: 32px,
+
+    clientIntro {
+      clientName {
+        font-size: typography.font-sizes-mobile.client-name
+      }
+    }
+
+    padding-top: 40px
+  }
+
+  workTitle {
+    font-size: typography.font-sizes-mobile.section-title
+  }
+
+  clientTabs {
+    overflow: .clip,
+    layout.stack.wrap: .false
+  }
+}

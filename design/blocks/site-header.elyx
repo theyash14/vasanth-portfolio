@@ -1,0 +1,96 @@
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "design/components/button.elyx" as button
+import "src/assets/logo.svg" as logo
+
+@variants(siteHeaderMobile)
+export siteHeader = frame {
+  meta: {code: "src/components/portfolio/SiteHeader.astro"},
+  width: 1440px,
+  height: lengths.spacing.header-height,
+  layout: {grid: {columns: [1fr, .auto, 1fr], rows: 1fr, align-items: .center}},
+  fill: colors.colors.background,
+  border: {color: colors.colors.border, sides: .bottom},
+  padding: [0px, lengths.spacing.gutter],
+  children: [headerLogo, headerNav, headerActions],
+
+  headerLogo = asset {
+    width: 37px,
+    height: 32px,
+    contents: logo,
+    sizing: .fit
+  }
+
+  headerNav = frame {
+    layout: {stack: {align-items: .center, item-gap: 36px}},
+    children: [navAbout, navWork],
+
+    navAbout = text {
+      fill: colors.colors.foreground,
+      contents: "About",
+      font-size: typography.font-sizes.label,
+      font-family: typography.fonts.base
+    }
+
+    navWork = text {
+      fill: colors.colors.foreground,
+      contents: "Work",
+      font-size: typography.font-sizes.label,
+      font-family: typography.fonts.base
+    }
+  }
+
+  headerActions = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .end, align-items: .center}},
+    children: contactButton,
+
+    contactButton = frame : button.compactButton {}
+  }
+}
+
+// The header under 700px wide: shorter, with the nav centred between the logo
+// and a smaller Contact button.
+@context(media="mobile")
+export siteHeaderMobile = frame : siteHeader {
+  left: 0px,
+  top: 140px,
+  width: 390px,
+  height: lengths.spacing.header-height-mobile,
+  padding-top: 0px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 0px,
+  padding-right: lengths.spacing.gutter-mobile,
+  layout.grid.align-items: .center,
+  layout.grid.column-gap: 12px,
+  layout.grid.columns: [.auto, 1fr, .auto],
+  layout.grid.flow: .row,
+  layout.grid.justify-items: .center,
+  layout.grid.rows: 1fr,
+
+  headerActions {
+    width: .auto,
+
+    contactButton {
+      min-height: 40px,
+      layout.stack.item-gap: 12px,
+      padding-top: 9px,
+      padding-left: 14px,
+      padding-bottom: 9px,
+      padding-right: 14px
+    }
+  }
+
+  headerNav {
+    layout.stack.item-gap: 12px,
+
+    navAbout {
+      font-size: typography.font-sizes.small
+    }
+
+    navWork {
+      font-size: typography.font-sizes.small
+    }
+  }
+}

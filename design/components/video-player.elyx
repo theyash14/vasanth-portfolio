@@ -1,0 +1,58 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typeTokens
+import "design/tokens/colors.elyx" as colorTokens
+import "design/tokens/lengths.elyx" as lengthTokens
+
+@variants(videoPlayerError)
+export videoPlayer = frame {
+  meta: {code: "src/components/portfolio/BunnyVideo.astro"},
+  left: 0px,
+  top: 0px,
+  width: 640px,
+  height: 360px,
+  layout: {
+    stack: {direction: .column, justify-content: .center, align-items: .center}
+  },
+  fill: colorTokens.colors.player-surface,
+  corner-radius: lengthTokens.radii.media,
+  overflow: .clip,
+  children: playButton,
+
+  playButton = frame {
+    width: 64px,
+    height: 64px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: opacity(colorTokens.colors.player-foreground, 14%),
+    border: opacity(colorTokens.colors.player-foreground, 30%),
+    corner-radius: 32px,
+    padding-left: 4px,
+    children: playGlyph,
+
+    playGlyph = text {
+      fill: colorTokens.colors.player-foreground,
+      contents: "▶",
+      font-size: 20,
+      font-family: typeTokens.fonts.base
+    }
+  }
+}
+
+// The embed failed to load within 10 seconds: "Video unavailable" in rose.
+export videoPlayerError = frame : videoPlayer {
+  left: 0px,
+  top: 440px,
+  overrides: [insert(errorMessage, after = videoPlayer.playButton)],
+
+  playButton {
+    display: .none
+  }
+
+  errorMessage = text {
+    fill: colorTokens.colors.player-accent,
+    contents: "Video unavailable",
+    font-size: 13.6,
+    font-family: typeTokens.fonts.base,
+    letter-spacing: 2%
+  }
+}

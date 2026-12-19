@@ -1,0 +1,143 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typography
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "src/assets/logos/aaladipattiyan.png" as aaladipattiyan
+import "src/assets/logos/bharath_benz.png" as bharath_benz
+import "src/assets/logos/bobcat.png" as bobcat
+import "src/assets/logos/fanly.png" as fanly
+import "src/assets/logos/mrf.png" as mrf
+import "src/assets/logos/preethi.png" as preethi
+import "src/assets/logos/sims.png" as sims
+import "src/assets/logos/tech_blaze.png" as tech_blaze
+import "src/assets/logos/thenmanam.svg" as thenmanam
+
+@variants(clientMarqueeMobile)
+export clientMarquee = frame {
+  meta: {code: "src/components/portfolio/ClientMarquee.astro"},
+  width: 1440px,
+  height: 152px,
+  layout: {
+    grid: {
+      columns: [0.55fr, 2fr],
+      rows: 1fr,
+      column-gap: 48px,
+      align-items: .center
+    }
+  },
+  fill: colors.colors.background,
+  border: {color: colors.colors.border, sides: .top},
+  padding: [0px, lengths.spacing.gutter],
+  children: [clientsLabel, logoViewport],
+
+  clientsLabel = text {
+    fill: colors.colors.muted-foreground,
+    contents: "Clients",
+    font-size: typography.font-sizes.label,
+    font-family: typography.fonts.base,
+    font-style: "Medium"
+  }
+
+  logoViewport = frame {
+    width: 100%,
+    height: 76px,
+    layout: {stack: {align-items: .center, item-gap: 72px}},
+    overflow: .clip,
+    children: [
+      logoAaladipattiyan,
+      logoBharathBenz,
+      logoBobcat,
+      logoFanly,
+      logoMrf,
+      logoPreethi,
+      logoSims,
+      logoTechBlaze,
+      logoThenmanam
+    ],
+
+    logoAaladipattiyan = asset {
+      width: 120px,
+      height: 64px,
+      contents: aaladipattiyan,
+      sizing: .fit
+    }
+
+    logoBharathBenz = asset {
+      width: 140px,
+      height: 64px,
+      contents: bharath_benz,
+      sizing: .fit
+    }
+
+    logoBobcat = asset {
+      width: 120px,
+      height: 48px,
+      contents: bobcat,
+      sizing: .fit
+    }
+
+    logoFanly = asset {
+      width: 110px,
+      height: 48px,
+      contents: fanly,
+      sizing: .fit
+    }
+
+    logoMrf = asset {
+      width: 100px,
+      height: 48px,
+      contents: mrf,
+      sizing: .fit
+    }
+
+    logoPreethi = asset {
+      width: 120px,
+      height: 56px,
+      contents: preethi,
+      sizing: .fit
+    }
+
+    logoSims = asset {
+      width: 110px,
+      height: 56px,
+      contents: sims,
+      sizing: .fit
+    }
+
+    logoTechBlaze = asset {
+      width: 130px,
+      height: 56px,
+      contents: tech_blaze,
+      sizing: .fit
+    }
+
+    logoThenmanam = asset {
+      width: 130px,
+      height: 56px,
+      opacity: 0.8,
+      fill: .black,
+      contents: thenmanam,
+      sizing: .fit
+    }
+  }
+}
+
+// The clients row under 900px wide: the label above the logos.
+@context(media="mobile")
+export clientMarqueeMobile = frame : clientMarquee {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 24px}},
+  padding-top: 32px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 32px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  logoViewport {
+    height: 64px,
+    layout.stack.item-gap: 48px
+  }
+}

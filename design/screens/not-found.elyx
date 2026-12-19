@@ -1,0 +1,114 @@
+import "design/tokens/typography.elyx" as typeTokens
+import "design/tokens/colors.elyx" as colorTokens
+import "design/components/button.elyx" as buttons
+import "design/assets/icons/link-broken.svg" as linkBrokenIcon
+
+// 404 page at desktop width, as src/pages/404.astro.
+notFound = frame {
+  meta: {code: "src/pages/404.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  layout: {
+    stack: {direction: .column, justify-content: .center, align-items: .center}
+  },
+  fill: colorTokens.colors.background,
+  padding: [0px, 24px],
+  children: notFoundContent,
+
+  notFoundContent = frame {
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 16px}},
+    children: [notFoundIcon, notFoundTitle, notFoundMessage, homeButton],
+
+    notFoundIcon = asset {
+      width: 32px,
+      height: 32px,
+      fill: colorTokens.colors.foreground,
+      contents: linkBrokenIcon,
+      sizing: .fit
+    }
+
+    notFoundTitle = text {
+      fill: colorTokens.colors.foreground,
+      contents: "404 - Page Not Found",
+      font-size: 18,
+      font-family: typeTokens.fonts.base,
+      font-style: "Medium",
+      align: .center
+    }
+
+    notFoundMessage = text {
+      fill: colorTokens.colors.muted-foreground,
+      contents: "The page you are looking for does not exist.",
+      font-size: typeTokens.font-sizes.body,
+      font-family: typeTokens.fonts.base,
+      align: .center
+    }
+
+    homeButton = frame : buttons.compactButton {
+      buttonArrow {
+        display: .none
+      }
+
+      buttonLabel {
+        contents: "Go home"
+      }
+    }
+  }
+}
+
+// 404 page at desktop width, as src/pages/404.astro.
+notFoundMobile = frame {
+  meta: {code: "src/pages/404.astro"},
+  left: 1540px,
+  top: 20px,
+  width: 390px,
+  height: 844px,
+  layout: {
+    stack: {direction: .column, justify-content: .center, align-items: .center}
+  },
+  fill: colorTokens.colors.background,
+  padding: [0px, 24px],
+  children: notFoundContent,
+
+  notFoundContent = frame {
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 16px}},
+    children: [notFoundIcon, notFoundTitle, notFoundMessage, homeButton],
+
+    notFoundIcon = asset {
+      width: 32px,
+      height: 32px,
+      fill: colorTokens.colors.foreground,
+      contents: linkBrokenIcon,
+      sizing: .fit
+    }
+
+    notFoundTitle = text {
+      fill: colorTokens.colors.foreground,
+      contents: "404 - Page Not Found",
+      font-size: 18,
+      font-family: typeTokens.fonts.base,
+      font-style: "Medium",
+      align: .center
+    }
+
+    notFoundMessage = text {
+      fill: colorTokens.colors.muted-foreground,
+      contents: "The page you are looking for does not exist.",
+      font-size: typeTokens.font-sizes.body,
+      font-family: typeTokens.fonts.base,
+      align: .center
+    }
+
+    homeButton = frame : buttons.compactButton {
+      buttonArrow {
+        display: .none
+      }
+
+      buttonLabel {
+        contents: "Go home"
+      }
+    }
+  }
+}

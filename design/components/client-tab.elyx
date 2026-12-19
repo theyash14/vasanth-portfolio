@@ -1,0 +1,47 @@
+use "node_modules/.pnpm/@fontsource-variable+geist@5.3.0/node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+
+import "design/tokens/typography.elyx" as typeTokens
+import "design/tokens/colors.elyx" as colorTokens
+import "design/tokens/lengths.elyx" as lengthTokens
+
+@variants(activeClientTab, clientTabHover)
+export clientTab = frame {
+  meta: {code: "src/components/portfolio/WorkShowcase.astro"},
+  left: 0px,
+  top: 0px,
+  min-height: 48px,
+  layout: {stack: {align-items: .center}},
+  corner-radius: lengthTokens.radii.button,
+  padding: [12px, 15px],
+  children: tabLabel,
+
+  tabLabel = text {
+    fill: colorTokens.colors.muted-foreground,
+    contents: "Client",
+    font-size: typeTokens.font-sizes.body,
+    font-family: typeTokens.fonts.base
+  }
+}
+
+// The selected tab.
+export activeClientTab = frame : clientTab {
+  left: 0px,
+  top: 80px,
+  fill[0].color: colorTokens.colors.foreground,
+
+  tabLabel {
+    fill[0].color: colorTokens.colors.background,
+    font-style: "SemiBold"
+  }
+}
+
+// Hover on a tab that isn't selected: sand background, wine label.
+export clientTabHover = frame : clientTab {
+  left: 140px,
+  top: 0px,
+  fill[0].color: colorTokens.colors.muted,
+
+  tabLabel {
+    fill[0].color: colorTokens.colors.foreground
+  }
+}

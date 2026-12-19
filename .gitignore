@@ -29,4 +29,7 @@ pnpm-debug.log*
 .idea/
 
 #folders
-design/
+# Elyx designs in design/ are tracked; local Pencil work and AI placeholder
+# images are not.
+design/*.pen
+design/assets/placeholders/

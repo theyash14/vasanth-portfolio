@@ -1,0 +1,32 @@
+// Typeface: Geist Variable (@fontsource-variable/geist).
+export fonts = tokens {
+  base: "Geist"
+}
+
+export font-sizes = tokens {
+  display: 130,
+  contact-title: 108,
+  section-title: 86,
+  roles: 50,
+  client-name: 32,
+  group-title: 26,
+  lede: 22,
+  intro: 17,
+  body: 16,
+  label: 15,
+  small: 14,
+  tool: 20
+}
+
+// Font sizes at mobile (390px), from the site's max-width: 700px rules. The
+// blocks' mobile variants use these.
+export font-sizes-mobile = tokens {
+  display: 90,
+  contact-title: 56,
+  section-title: 55,
+  roles: 35,
+  client-name: 24,
+  group-title: 20,
+  lede: 18,
+  tool: 18
+}

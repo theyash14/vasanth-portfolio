@@ -1,0 +1,34 @@
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/lengths.elyx" as lengths
+import "design/components/video-player.elyx" as video-player
+
+@variants(showreelMobile)
+export showreel = frame {
+  meta: {code: "src/components/portfolio/Showreel.astro"},
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  fill: colors.colors.background,
+  padding: [80px, lengths.spacing.gutter, 128px],
+  children: showreelPlayer,
+
+  showreelPlayer = frame : video-player.videoPlayer {
+    width: 100%,
+    height: 738px
+  }
+}
+
+// The showreel under 700px wide.
+@context(media="mobile")
+export showreelMobile = frame : showreel {
+  left: 1540px,
+  top: 0px,
+  width: 390px,
+  padding-top: 16px,
+  padding-left: lengths.spacing.gutter-mobile,
+  padding-bottom: 88px,
+  padding-right: lengths.spacing.gutter-mobile,
+
+  showreelPlayer {
+    height: 201px
+  }
+}

@@ -1,0 +1,16 @@
+// Radii from src/styles/portfolio-theme.css and the award image.
+export radii = tokens {
+  media: 8,
+  button: 12,
+  award: 28
+}
+
+export spacing = tokens {
+  gutter: 64,
+  gutter-tablet: 24,
+  gutter-mobile: 16,
+  container: 1312,
+  header-height: 80,
+  section-gap: 112,
+  header-height-mobile: 68
+}

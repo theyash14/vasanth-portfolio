@@ -1,0 +1,6 @@
+{
+  "name": "vasanth-portfolio",
+  "assets": { "include": ["design/assets", "src/assets", "src/icons", "public"] },
+  "fonts": { "include": ["node_modules/@fontsource-variable/geist/files"] },
+  "canvasColor": { "file": "design/tokens/colors.elyx", "token": "colors.canvas" }
+}
