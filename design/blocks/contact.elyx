@@ -3,6 +3,7 @@ import "design/tokens/colors.elyx" as colors
 import "design/tokens/lengths.elyx" as lengths
 import "design/components/button.elyx" as button
 import "src/icons/linkedin.svg" as linkedin
+import "src/icons/whatsapp.svg" as whatsapp
 
 @variants(contactMobile)
 export contact = frame {
@@ -43,6 +44,7 @@ export contact = frame {
         children: [
           contactDescription,
           bookingButton,
+          whatsappButton,
           directContact,
           socialLinks
         ],
@@ -74,6 +76,46 @@ export contact = frame {
           buttonLabel {
             fill[0].color: colors.colors.contact-background,
             contents: "Book a call"
+          }
+        }
+
+        whatsappButton = frame {
+          width: 100%,
+          min-height: 60px,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          border: {color: colors.colors.contact-border},
+          corner-radius: lengths.radii.button,
+          padding: [16px, 19px],
+          children: [whatsappLabelGroup, whatsappArrow],
+
+          whatsappLabelGroup = frame {
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            children: [whatsappGlyph, whatsappLabel],
+
+            whatsappGlyph = asset {
+              width: 20px,
+              height: 20px,
+              fill: colors.colors.contact-foreground,
+              contents: whatsapp,
+              sizing: .fit
+            }
+
+            whatsappLabel = text {
+              fill: colors.colors.contact-foreground,
+              contents: "Message on WhatsApp",
+              font-size: typography.font-sizes.body,
+              font-family: typography.fonts.base,
+              font-style: "Medium"
+            }
+          }
+
+          whatsappArrow = text {
+            fill: colors.colors.contact-foreground,
+            contents: "↗",
+            font-size: 20,
+            font-family: typography.fonts.base
           }
         }
 

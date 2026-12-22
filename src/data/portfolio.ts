@@ -3,7 +3,7 @@ export const profile = {
   email: 'vasanthramesh.che@gmail.com',
   calUrl: 'https://cal.com/vasanth/30min',
   linkedin: 'https://www.linkedin.com/in/vasanth-srinivas07/',
-  whatsapp: '#',
+  whatsapp: 'https://wa.me/919677989811',
   instagram: 'https://www.instagram.com/meisvasanth/',
   introduction:
     'I’m Vasanth, a video editor specialising in high-impact edits, motion graphics, colour, and AI-assisted post-production. I work across brand content, social campaigns, personal branding, and digital ads, shaping raw footage into clear, engaging videos. My toolkit includes DaVinci Resolve, Premiere Pro, After Effects, Photoshop, and Blender 3D.',

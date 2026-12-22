@@ -6,7 +6,6 @@ import { profile } from "../../data/portfolio";
 
 const socialLinks = [
     { label: "LinkedIn", href: profile.linkedin, icon: "linkedin" },
-    { label: "WhatsApp", href: profile.whatsapp, icon: "thesvg:whatsapp" },
     { label: "Instagram", href: profile.instagram, icon: "thesvg:instagram" },
 ].filter((link) => link.href && link.href !== "#");
 ---
@@ -38,6 +37,22 @@ const socialLinks = [
                     rel="noopener noreferrer"
                 >
                     <span>Book a call</span>
+                    <Icon
+                        name="reicon:arrow-up-right"
+                        class="size-[21px]"
+                        aria-hidden="true"
+                    />
+                </a>
+                <a
+                    class="booking-button whatsapp-button"
+                    href={profile.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <span class="whatsapp-label">
+                        <Icon name="whatsapp" class="size-[20px]" aria-hidden="true" />
+                        Message on WhatsApp
+                    </span>
                     <Icon
                         name="reicon:arrow-up-right"
                         class="size-[21px]"
@@ -205,6 +220,20 @@ const socialLinks = [
             var(--background)
         );
         transform: translateY(-2px);
+    }
+    .whatsapp-button {
+        margin-top: 0.75rem;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--foreground);
+    }
+    .whatsapp-button:hover {
+        background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
+    .whatsapp-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
     }
     .booking-button:focus-visible {
         outline: 2px solid var(--foreground);
