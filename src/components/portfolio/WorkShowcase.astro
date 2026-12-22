@@ -36,7 +36,8 @@ const clientCollections = clients.map((client) => {
           <div class="client-panel">
             <div class="client-intro">
               <h3>{client.name}</h3>
-              <p>{client.summary}</p>
+              {client.summary && <p>{client.summary}</p>}
+              {client.videos.length === 0 && <p>Videos coming soon.</p>}
             </div>
 
             <div class="media-groups">

@@ -7,10 +7,10 @@ import "src/assets/logos/aaladipattiyan.png" as aaladipattiyan
 import "src/assets/logos/bharath_benz.png" as bharath_benz
 import "src/assets/logos/bobcat.png" as bobcat
 import "src/assets/logos/fanly.png" as fanly
+import "src/assets/logos/fuso.svg" as fuso
 import "src/assets/logos/mrf.png" as mrf
 import "src/assets/logos/preethi.png" as preethi
 import "src/assets/logos/sims.png" as sims
-import "src/assets/logos/tech_blaze.png" as tech_blaze
 import "src/assets/logos/thenmanam.svg" as thenmanam
 
 @variants(clientMarqueeMobile)
@@ -49,10 +49,10 @@ export clientMarquee = frame {
       logoBharathBenz,
       logoBobcat,
       logoFanly,
+      logoFuso,
       logoMrf,
       logoPreethi,
       logoSims,
-      logoTechBlaze,
       logoThenmanam
     ],
 
@@ -84,6 +84,13 @@ export clientMarquee = frame {
       sizing: .fit
     }
 
+    logoFuso = asset {
+      width: 140px,
+      height: 27px,
+      contents: fuso,
+      sizing: .fit
+    }
+
     logoMrf = asset {
       width: 100px,
       height: 48px,
@@ -102,13 +109,6 @@ export clientMarquee = frame {
       width: 110px,
       height: 56px,
       contents: sims,
-      sizing: .fit
-    }
-
-    logoTechBlaze = asset {
-      width: 130px,
-      height: 56px,
-      contents: tech_blaze,
       sizing: .fit
     }
 

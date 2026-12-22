@@ -55,7 +55,7 @@ type PortfolioClient = {
   id: string;
   tab: string;
   name: string;
-  summary: string;
+  summary?: string;
   videos: Array<{
     bunnyVideoId: string;
     format: 'video' | 'reel';
@@ -63,7 +63,7 @@ type PortfolioClient = {
   }>;
 };
 
-export const clients = [
+export const clients: PortfolioClient[] = [
   {
     id: 'bharath-benz',
     tab: 'Bharath Benz',
@@ -99,7 +99,7 @@ export const clients = [
         aspect: 'square',
       },
       {
-        bunnyVideoId: '4d1bfdb9-6fb6-452d-8fd1-bac003ab5bfe',
+        bunnyVideoId: '4aabf846-ed99-42b5-b8ca-6484a3b13128',
         format: 'video',
         aspect: 'square',
       },
@@ -112,6 +112,29 @@ export const clients = [
         bunnyVideoId: '29e43f4d-41ff-477a-9d91-4849969b802c',
         format: 'video',
         aspect: 'square',
+      },
+    ],
+  },
+  {
+    id: 'preethi',
+    tab: 'Preethi',
+    name: 'Preethi',
+    summary: 'Preethi is a kitchen appliance brand project focused on presenting its products through clear, engaging visuals. I worked on the edit, shaping the footage through pacing, sound design, transitions, and colour grading to keep the attention on the product.',
+    videos: [
+      {
+        bunnyVideoId: '1f336ac1-f595-408a-861e-2aee9ce85b1e',
+        format: 'video',
+        aspect: 'landscape',
+      },
+      {
+        bunnyVideoId: 'f5e5e4e9-105e-427e-917c-3049bdf78b4f',
+        format: 'video',
+        aspect: 'landscape',
+      },
+      {
+        bunnyVideoId: 'a4145dd7-5299-4b87-b5dc-342e5b4225b0',
+        format: 'video',
+        aspect: 'landscape',
       },
     ],
   },
@@ -284,6 +307,34 @@ export const clients = [
     ],
   },
   {
+    id: '3d',
+    tab: '3D',
+    name: '3D',
+    summary: 'A collection of 3D projects created in Blender, exploring modelling, lighting, and animation. Combined 3D visuals with editing and motion graphics to bring products, ideas, and concepts to life.',
+    videos: [
+      {
+        bunnyVideoId: '6ae89f68-9db6-4137-98fd-42b5c2c586ff',
+        format: 'video',
+        aspect: 'landscape',
+      },
+      {
+        bunnyVideoId: '51d01f72-23a9-4e93-813e-df12f618c204',
+        format: 'video',
+        aspect: 'landscape',
+      },
+      {
+        bunnyVideoId: 'e2f37657-4410-4d24-bc50-bd5cf61fe7a6',
+        format: 'video',
+        aspect: 'landscape',
+      },
+      {
+        bunnyVideoId: '0382fa6a-53c0-477c-b233-2e865d0b361e',
+        format: 'video',
+        aspect: 'landscape',
+      },
+    ],
+  },
+  {
     id: 'ai-works',
     tab: 'AI works',
     name: 'AI works',
@@ -344,4 +395,4 @@ export const clients = [
       },
     ],
   },
-] satisfies PortfolioClient[];
+];

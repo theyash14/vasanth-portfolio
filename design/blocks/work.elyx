@@ -30,12 +30,14 @@ export work = frame {
     children: [
       tabBharathBenz,
       tabMrf,
+      tabPreethi,
       tabMarinaMall,
       tabSims,
       tabFanly,
       tabRestaurant,
       tabCelebrities,
       tabPersonalBranding,
+      tab3d,
       tabAiWorks,
       tabMoreWork
     ],
@@ -177,6 +179,18 @@ export work = frame {
       }
     }
   }
+
+  tabPreethi = frame : client-tab.clientTab {
+    tabLabel {
+      contents: "Preethi"
+    }
+  }
+
+  tab3d = frame : client-tab.clientTab {
+    tabLabel {
+      contents: "3D"
+    }
+  }
 }
 
 // Client work under 700px wide: the tabs scroll sideways in one row, and the
@@ -194,17 +208,16 @@ export workMobile = frame : work {
   clientPanel {
     videoGroup {
       videoGrid {
-        bharathBenzVideo1 {
+        bharathBenzVideo2 {
           height: 201px
         }
 
-        bharathBenzVideo2 {
+        bharathBenzVideo1 {
           height: 201px
         }
 
         layout.grid.columns: 1fr,
         layout.grid.row-gap: 16px,
-        layout.grid.flow: .row,
         layout.grid.column-gap: 0
       }
 
@@ -334,19 +347,7 @@ export workMarinaMallMobile = frame : workMarinaMall {
   clientPanel {
     videoGroup {
       videoGrid {
-        reel1 {
-          height: 304px
-        }
-
-        reel2 {
-          height: 304px
-        }
-
-        reel3 {
-          height: 304px
-        }
-
-        reel4 {
+        reel6 {
           height: 304px
         }
 
@@ -354,14 +355,25 @@ export workMarinaMallMobile = frame : workMarinaMall {
           height: 304px
         }
 
-        reel6 {
+        reel4 {
+          height: 304px
+        }
+
+        reel3 {
+          height: 304px
+        }
+
+        reel2 {
+          height: 304px
+        }
+
+        reel1 {
           height: 304px
         }
 
         layout.grid.columns: [1fr, 1fr],
         layout.grid.column-gap: 16px,
-        layout.grid.row-gap: 16px,
-        layout.grid.flow: .row
+        layout.grid.row-gap: 16px
       }
 
       videoGroupHeading {
